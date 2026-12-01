@@ -1,0 +1,30 @@
+/* ==========================================================================
+   DHA Estate Studio - pwa.css  (Stage 14)
+   Update bar and the "Offline use and installation" card.
+   ========================================================================== */
+
+.update-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 28px; border-bottom: 1px solid var(--accent);
+  background: var(--accent-soft); color: var(--text); font-size: 14px;
+}
+.update-bar .update-ic { color: var(--accent); display: inline-flex; }
+.update-bar .update-text { flex: 1 1 260px; min-width: 0; }
+.update-bar .update-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+
+.pwa-note { margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
+.pwa-note.is-warn { color: var(--warning); }
+.pwa-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 20px; margin: 16px 0 4px; }
+.pwa-facts dt { font-size: 12px; color: var(--muted); font-weight: 500; }
+.pwa-facts dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; }
+.pwa-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.pwa-actions .btn .icon { margin-right: 6px; }
+.pwa-msg:empty { display: none; }
+.pwa-msg { margin-top: 10px; font-size: 13.5px; color: var(--text-2); }
+.pwa-msg.is-warn { color: var(--warning); }
+.pwa-dev { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.pwa-sub { margin: 0; font-size: 14px; font-weight: 650; }
+
+@media (max-width: 640px) {
+  .update-bar { padding: 10px 14px; }
+}

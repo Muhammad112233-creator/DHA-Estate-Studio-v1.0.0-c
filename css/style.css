@@ -1,0 +1,286 @@
+/* ==========================================================================
+   DHA Estate Studio - Core design system
+   Tokens, base styles and shared components.
+   Fonts: Inter + Playfair Display (SIL OFL 1.1), bundled locally.
+   ========================================================================== */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/playfair-display-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/montserrat-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; font-style: normal; font-display: swap; src: url("../assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: italic; font-display: swap; src: url("../assets/fonts/cormorant-garamond-latin-600-italic.woff2") format("woff2"); }
+
+/* Playfair Display has old-style figures, which read poorly for areas and prices.
+   This face reuses the bundled Inter Bold for the digits 0-9 only, so headings keep
+   Playfair letters with clear, even numbers. No extra file is needed. */
+@font-face {
+  font-family: "DHA Digits"; font-weight: 600 700; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+}
+
+/* ---------- Design tokens: light ---------- */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "DHA Digits", "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --surface-3: #f0ece3;
+  --border: #e6e1d5;
+  --border-strong: #d5cebd;
+
+  --text: #121826;
+  --text-2: #3b4559;
+  --muted: #667085;
+
+  --navy-900: #0a1226;
+  --navy-800: #0f1b33;
+  --navy-700: #16264a;
+
+  --gold-300: #e6c983;
+  --gold-400: #d9b35c;
+  --gold-500: #b88a2e;
+  --gold-600: #946f1f;
+  --gold-text: #8a6618;
+  --gold-soft: rgba(184, 138, 46, 0.12);
+  --gold-grad: linear-gradient(135deg, #e3c273 0%, #c79a3b 55%, #a97c25 100%);
+
+  --accent: #1f4fd8;
+  --accent-soft: rgba(31, 79, 216, 0.1);
+
+  --success: #12805c;
+  --success-soft: rgba(18, 128, 92, 0.12);
+  --warning: #b36b00;
+  --warning-soft: rgba(179, 107, 0, 0.12);
+  --danger: #c4312b;
+  --danger-soft: rgba(196, 49, 43, 0.1);
+
+  /* Sidebar stays deep navy in both themes for a premium studio feel */
+  --side-bg: linear-gradient(180deg, #0f1b33 0%, #0a1226 100%);
+  --side-text: #aeb8cf;
+  --side-text-strong: #ffffff;
+  --side-hover: rgba(255, 255, 255, 0.06);
+  --side-active: rgba(217, 179, 92, 0.14);
+  --side-border: rgba(255, 255, 255, 0.08);
+
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(18, 24, 38, 0.06);
+
+  --shadow-xs: 0 1px 2px rgba(18, 24, 38, 0.05);
+  --shadow-sm: 0 1px 3px rgba(18, 24, 38, 0.06), 0 1px 2px rgba(18, 24, 38, 0.04);
+  --shadow-md: 0 6px 18px -4px rgba(18, 24, 38, 0.1), 0 2px 6px rgba(18, 24, 38, 0.05);
+  --shadow-lg: 0 24px 48px -12px rgba(18, 24, 38, 0.22);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+
+  --focus: 0 0 0 3px rgba(184, 138, 46, 0.35);
+  color-scheme: light;
+}
+
+/* ---------- Design tokens: dark ---------- */
+:root[data-theme="dark"] {
+  --bg: #0a0f1d;
+  --surface: #111a2e;
+  --surface-2: #15203a;
+  --surface-3: #1b2847;
+  --border: #243252;
+  --border-strong: #324468;
+
+  --text: #eef1f8;
+  --text-2: #c3cbdd;
+  --muted: #94a0ba;
+
+  --gold-text: #e6c983;
+  --gold-soft: rgba(230, 201, 131, 0.14);
+
+  --accent: #7ea2ff;
+  --accent-soft: rgba(126, 162, 255, 0.14);
+
+  --success: #3fcf9f;
+  --success-soft: rgba(63, 207, 159, 0.14);
+  --warning: #f2b04a;
+  --warning-soft: rgba(242, 176, 74, 0.14);
+  --danger: #ff7a73;
+  --danger-soft: rgba(255, 122, 115, 0.14);
+
+  --side-bg: linear-gradient(180deg, #0c1428 0%, #070c19 100%);
+  --glass: rgba(17, 26, 46, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.07);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 22px -6px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 28px 56px -12px rgba(0, 0, 0, 0.7);
+
+  --focus: 0 0 0 3px rgba(230, 201, 131, 0.35);
+  color-scheme: dark;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+:focus { outline: none; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--radius-sm); }
+/* Headings receive programmatic focus on navigation (for screen readers); never show a ring on them */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: padding-box; border: 2px solid transparent; }
+
+.icon { flex: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 1000;
+  background: var(--navy-800); color: #fff; padding: 10px 16px; border-radius: var(--radius-sm);
+  transition: top var(--dur) var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Typography helpers ---------- */
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+.eyebrow {
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-text);
+}
+.muted { color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 0 18px;
+  border: 1px solid transparent; border-radius: var(--radius);
+  font-weight: 600; font-size: 14px; line-height: 1; white-space: nowrap;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.btn-gold {
+  background: var(--gold-grad); color: #1b1304;
+  box-shadow: 0 6px 16px -6px rgba(184, 138, 46, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-gold:hover { box-shadow: 0 10px 22px -6px rgba(184, 138, 46, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.4); transform: translateY(-1px); }
+
+.btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+.btn-outline:hover { background: var(--surface-2); border-color: var(--gold-500); }
+
+.btn-ghost { background: transparent; color: var(--text-2); }
+.btn-ghost:hover { background: var(--surface-3); color: var(--text); }
+
+.btn-sm { min-height: 34px; padding: 0 12px; font-size: 13px; border-radius: var(--radius-sm); }
+
+.icon-btn {
+  position: relative; display: inline-grid; place-items: center;
+  width: 42px; height: 42px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.icon-btn:hover { background: var(--surface-2); border-color: var(--gold-500); color: var(--text); }
+.icon-btn .dot {
+  position: absolute; top: 9px; right: 10px; min-width: 8px; height: 8px; border-radius: 99px;
+  background: var(--gold-500); box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* ---------- Cards & surfaces ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 22px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.card-title { font-size: 16px; font-weight: 650; letter-spacing: -0.005em; }
+.card-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 99px; font-size: 12px; font-weight: 600; line-height: 1.2;
+  background: var(--surface-3); color: var(--text-2);
+}
+.badge-gold { background: var(--gold-soft); color: var(--gold-text); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Inputs (used from Stage 2 onward; search uses them now) ---------- */
+.input {
+  width: 100%; min-height: 42px; padding: 0 14px;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.input::placeholder { color: var(--muted); }
+.input:focus { border-color: var(--gold-500); box-shadow: var(--focus); }
+
+kbd {
+  font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  padding: 2px 6px; border-radius: 6px;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--muted);
+}
+
+/* ---------- Toasts ---------- */
+.toast-region {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: flex-start; gap: 12px;
+  max-width: 360px; padding: 12px 14px;
+  background: var(--navy-800); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+  animation: toast-in 240ms var(--ease) both;
+}
+.toast .icon { margin-top: 2px; color: var(--gold-300); }
+.toast.is-error .icon { color: #ff9a94; }
+.toast.is-success .icon { color: #6ee0b8; }
+.toast-title { font-weight: 600; font-size: 14px; }
+.toast-msg { font-size: 13px; color: #c3cbdd; }
+.toast.is-leaving { animation: toast-out 200ms var(--ease) both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(6px) scale(0.98); } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

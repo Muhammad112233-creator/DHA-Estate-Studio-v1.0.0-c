@@ -1,0 +1,73 @@
+/* ==========================================================================
+   DHA Estate Studio - Responsive rules
+   Breakpoints: 1280 (compact desktop), 1024 (tablet), 720 (phone)
+   ========================================================================== */
+
+@media (max-width: 1280px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .principles { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1024px) {
+  /* Sidebar becomes an off-canvas drawer */
+  .app, .app.is-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: min(86vw, 296px);
+    transform: translateX(-102%); transition: transform 240ms var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+  .app.nav-open .sidebar { transform: none; }
+  /* Collapse rules from desktop must not apply inside the drawer */
+  .app.is-collapsed .brand-text,
+  .app.is-collapsed .nav-text,
+  .app.is-collapsed .nav-stage,
+  .app.is-collapsed .nav-label,
+  .app.is-collapsed .net-text,
+  .app.is-collapsed .collapse-text { display: revert; }
+  .app.is-collapsed .nav-link { justify-content: flex-start; padding: 10px 12px; }
+  .app.is-collapsed .nav-link[data-tip]:hover::after { display: none; }
+  .collapse-btn { display: none; }
+  .menu-btn { display: inline-grid; }
+
+  .topbar { padding: 0 18px; }
+  .content { padding: 20px 18px 28px; }
+  .hero { grid-template-columns: 1fr; padding: 28px 26px; }
+  .dash-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  :root { --topbar-h: 64px; }
+  body { font-size: 14.5px; }
+
+  .topbar { gap: 10px; padding: 0 14px; }
+  .user-chip .uc-name { display: none; }
+  .user-chip { padding: 0 5px; }
+  .search-wrap { max-width: none; }
+  .search-wrap .search-kbd { display: none; }
+  .search-wrap .input { padding-right: 14px; }
+  .page-heading { display: none; }
+
+  .content { padding: 16px 14px 24px; }
+  .hero { padding: 24px 20px; border-radius: var(--radius-lg); }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stat { padding: 16px; }
+  .stat-val { font-size: 28px; margin-top: 14px; }
+  .stats .stat:first-child { grid-column: 1 / -1; }
+  .quick { grid-template-columns: 1fr 1fr; }
+  .feature-list { grid-template-columns: 1fr; }
+  .planned-head { flex-direction: column; }
+  .planned h1 { font-size: 26px; }
+  .toast-region { left: 14px; right: 14px; bottom: 14px; align-items: stretch; }
+  .toast { max-width: none; }
+  .notif-panel { position: fixed; left: 12px; right: 12px; top: calc(var(--topbar-h) + 6px); width: auto; max-width: none; }
+}
+
+@media (max-width: 380px) {
+  .quick { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .sidebar, .topbar, .toast-region, .scrim { display: none !important; }
+  .app { display: block; }
+}

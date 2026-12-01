@@ -1,0 +1,57 @@
+/* ==========================================================================
+   DHA Estate Studio - Inventory list and storage settings
+   ========================================================================== */
+
+.inv-list { display: grid; gap: 14px; }
+.inv-row {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr) 150px auto; gap: 20px; align-items: center;
+  padding: 18px 20px;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.inv-row:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.inv-main { min-width: 0; display: grid; gap: 6px; }
+.inv-title { font-family: var(--font-display); font-size: 19px; line-height: 1.25; letter-spacing: -0.005em; overflow-wrap: anywhere; }
+.inv-loc { display: flex; gap: 6px; align-items: flex-start; font-size: 13.5px; color: var(--text-2); }
+.inv-loc .icon { margin-top: 3px; color: var(--gold-text); }
+.inv-meta { font-size: 12.5px; color: var(--muted); }
+.inv-price small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.inv-price strong { display: block; font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.inv-actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.danger-text { color: var(--danger); }
+.danger-text:hover { background: var(--danger-soft); color: var(--danger); }
+
+.status-select { min-height: 38px; font-size: 13.5px; font-weight: 600; padding-left: 12px; }
+.status-select.st-available { color: var(--success); border-color: var(--success); background-color: var(--success-soft); }
+.status-select.st-rented { color: var(--accent); border-color: var(--accent); background-color: var(--accent-soft); }
+.status-select.st-sold { color: var(--gold-text); border-color: var(--gold-500); background-color: var(--gold-soft); }
+.status-select.st-unavailable { color: var(--muted); }
+
+/* ---------- Storage card (Application Settings) ---------- */
+.meter { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 12px; }
+.meter > span { display: block; height: 100%; min-width: 2px; border-radius: inherit; background: var(--gold-grad); transition: width 400ms var(--ease); }
+.meter.is-high > span { background: var(--danger); }
+.data-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 16px; }
+.data-count { padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
+.data-count b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.data-count small { color: var(--muted); font-size: 12px; font-weight: 500; }
+
+/* ---------- Banners ---------- */
+.banner {
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 20px;
+  border: 1px solid var(--warning); background: var(--warning-soft); color: var(--text); border-radius: var(--radius); font-size: 14px;
+}
+.banner .icon { color: var(--warning); margin-top: 2px; }
+.banner.is-info { border-color: var(--accent); background: var(--accent-soft); }
+.banner.is-info .icon { color: var(--accent); }
+.banner b { display: block; font-weight: 650; }
+.banner-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+@media (max-width: 1100px) {
+  .inv-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .inv-main { grid-column: 1 / -1; }
+  .inv-actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .inv-row { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
+  .inv-status .input { width: 100%; }
+}

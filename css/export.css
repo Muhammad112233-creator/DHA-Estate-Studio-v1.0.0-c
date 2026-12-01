@@ -1,0 +1,32 @@
+/* Stage 11 - export dialog */
+.exp-dialog { width: min(96vw, 960px); }
+.exp-dlg { display: grid; gap: 14px; }
+.exp-grid { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 20px; align-items: start; }
+.exp-prev { position: sticky; top: 0; display: grid; gap: 8px; }
+.exp-stage { display: grid; place-items: center; background: var(--surface-2); border-radius: 12px; padding: 12px; min-height: 160px; line-height: 0; }
+.exp-stage canvas { max-width: 100%; height: auto; max-height: 52vh; width: auto; display: block; border-radius: 4px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); }
+.exp-cap { margin: 0; font-size: 12.5px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.exp-form { display: grid; gap: 14px; min-width: 0; }
+.exp-set { border: 1px solid var(--border); border-radius: 12px; margin: 0; padding: 10px 14px 14px; display: grid; gap: 10px; min-width: 0; }
+.exp-set[hidden] { display: none; }
+.exp-set legend { padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.exp-hint { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.exp-info { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.exp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.exp-row[hidden] { display: none; }
+.exp-lbl { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.exp-custom { align-items: flex-end; }
+.exp-custom .field { flex: 1 1 110px; margin: 0; }
+.exp-x { padding-bottom: 10px; color: var(--muted); }
+.exp-own { font-size: 11px !important; font-weight: 700; color: var(--gold-500) !important; text-transform: uppercase; letter-spacing: 0.04em; }
+.exp-note { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--gold-soft); font-size: 13px; color: var(--text); }
+.exp-msg { margin: 0; min-height: 1.4em; font-size: 13.5px; color: var(--text-2); }
+.exp-msg.is-error { color: var(--danger); font-weight: 600; }
+.exp-msg.is-ok { color: var(--success, #1f7a4d); font-weight: 600; }
+.exp-done { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface-2); font-size: 13.5px; }
+.exp-done[hidden] { display: none; }
+.exp-done strong { display: flex; align-items: center; gap: 6px; word-break: break-all; }
+.exp-done .btn { justify-self: start; }
+.exp-dlg .dialog-actions { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0 2px; flex-wrap: wrap; }
+.exp-dialog.is-busy .exp-form, .exp-dialog.is-busy .exp-prev { opacity: 0.6; }
+@media (max-width: 720px) { .exp-grid { grid-template-columns: 1fr; } .exp-prev { position: static; } .exp-stage canvas { max-height: 34vh; } }

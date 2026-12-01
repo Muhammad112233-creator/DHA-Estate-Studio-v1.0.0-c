@@ -1,0 +1,27 @@
+/* Stage 9: Generate Advertisement */
+.gen-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; grid-column: 1 / -1; }
+.gen-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: start; }
+.gen-grid.gen-square { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.gen-grid.gen-landscape { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.gen-card { overflow: hidden; display: flex; flex-direction: column; }
+.gen-card.is-chosen { box-shadow: 0 0 0 2px var(--gold-500), var(--shadow); }
+.gen-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.gen-head > div { flex: 1; min-width: 0; }
+.gen-head h2 { font-size: 16px; font-weight: 650; line-height: 1.2; }
+.gen-head h2 small { font-weight: 500; color: var(--muted); font-size: 13px; }
+.gen-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.gen-head .badge { display: inline-flex; gap: 4px; align-items: center; }
+.gen-slot { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 16px; background: var(--gold-soft); color: var(--gold-text); }
+.gen-body { padding: 14px 16px 16px; display: grid; gap: 10px; }
+.gen-blurb { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.gen-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gen-saved { margin-top: 28px; }
+.gen-saved-list { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.gen-saved-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.gen-saved-item > div { flex: 1 1 150px; min-width: 0; display: grid; font-size: 13px; }
+.gen-saved-item span { color: var(--muted); }
+.gen-saved-thumb { flex: none; width: 48px; display: block; line-height: 0; border-radius: 6px; overflow: hidden; background: var(--surface-2); min-height: 48px; }
+.gen-saved-thumb canvas { width: 100%; height: auto; display: block; }
+.gen-foot { margin-top: 24px; font-size: 13px; color: var(--muted); max-width: 70ch; }
+.tpl-controls .gen-bar { grid-column: 1 / -1; }
+@media (max-width: 640px) { .gen-grid, .gen-grid.gen-square, .gen-grid.gen-landscape { grid-template-columns: 1fr; } }
